@@ -1,417 +1,339 @@
-/* src/App.css */
 @import url('https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap');
 
+#main {
+  position: relative;
+  padding-bottom: 50px;
+}
+
 body {
-    background: #020815;
-    background: linear-gradient(180deg,#020815 8%,#080b2f 92%) fixed;
-    margin: 0;
+  margin: 0;
+  background-color: #100325;
+  background-image: url('/stars-seamless.edcef73f.png');
+  background-repeat: repeat;
+  color: white;
+  font-family: 'Times New Roman', Times, serif;
+  overflow-x: hidden;
 }
 
 #app {
-    background-image: url('/stars-seamless.edcef73f.jpg');
-    background-repeat: repeat;
-    background-size: contain;
-    font-family: 'PT Serif', Times New Roman, serif;
-    min-height: 100vh;
-    width: 100%;
-    z-index: -1;
-    overflow-x: hidden !important;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  position: relative;
 }
 
-#main {
-    position: relative;
-    padding-bottom: 50px; /* Espacio para el fuego */
-}
-
-/* FUEGO */
 #fire-container {
-    z-index: 50;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    background: url('/flaming-liner.171573d0.gif') repeat-x;
-    background-size: auto 100%;
-    height: 30px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  background: url('/flaming-liner.171573d0.gif') repeat-x bottom;
+  z-index: 100;
 }
 
-/* --- HEADER --- */
-#solar-opposites-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin: 1.25rem 0 0.85rem;
+.header {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  margin-bottom: 25px;
 }
 
-#header-img {
-    display: block;
-    width: 100%;
+.header-img {
+  width: 90%;
+  max-width: 800px;
 }
 
-.caution-rule {
-    display: block;
-    /* Generamos la cinta amarilla y negra con CSS */
-    background: repeating-linear-gradient(-45deg, #ffff00, #ffff00 20px, #000000 20px, #000000 40px);
-    border: none;
+.caution-tape {
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, #ffff00, #ffff00 15px, #000000 15px, #000000 30px);
+  border-top: 1px dashed rgba(255,255,255,0.2);
+  border-bottom: 1px dashed rgba(255,255,255,0.2);
 }
 
-/* --- ESTRUCTURA GENERAL --- */
-#main-container {
-    width: 85%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    z-index: 15;
-    position: relative;
+.private-link {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: black;
+  padding: 5px;
+  font-size: 0.75rem;
+  z-index: 50;
+  font-family: monospace;
 }
 
-#content-flex-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.red-text {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 2px;
+  display: block;
 }
 
-#content-inner-flex-container {
-    width: 100%;
+.link-clicker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: white;
+  padding: 2px 4px;
+  border: 1px solid gray;
 }
 
-/* --- BOTÓN MORADO --- */
-#button-flex-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;
-    z-index: 15;
+.blue-link {
+  color: #0000ff;
+  text-decoration: underline;
+  font-size: 0.7rem;
 }
 
-#button-img-desktop {
-    display: none;
+.link-clicker img {
+  width: 12px;
 }
 
-#lesson-prompt {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    top: 50%;
-    left: 50%;
-    text-align: center;
-    width: 80%;
+.secret-image-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid black;
+  z-index: 200;
+  cursor: pointer;
 }
 
-#lesson-prompt > * {
-    color: #fff;
-    margin: 0;
+.secret-image-overlay img {
+  width: 300px;
+  display: block;
 }
 
-#lesson-prompt > h1 { font-size: 4em; }
-#lesson-prompt > h2 { font-size: 2em; }
-
-#lesson-number {
-    position: absolute;
-    top: 45px;
-    left: 25%;
-    color: #ff0;
-    text-align: center;
-    transform: rotate(-3deg);
-    font-size: 3.5rem;
+.close-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: white;
+  color: black;
+  border: 2px solid black;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
 }
 
-#lesson-text {
-    position: absolute;
-    color: #fff;
-    text-align: center;
-    font-size: 2.5rem;
-    width: 90%;
-    transform: translateY(-20px);
-    font-family: 'Comic Sans MS', cursive;
+.main-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  gap: 30px;
 }
 
-/* --- ESQUINAS DEL BOTÓN (Click Here) --- */
-#click-alerts {
-    color: #ff0;
+.col-left {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
 }
 
-#click-alerts > h3 {
-    position: absolute;
-    margin: 0;
-    width: 100px;
-    text-align: center;
-    font-family: 'Times New Roman', serif;
+.korvo-ad-box {
+  background: #c8c8c8;
+  border: 2px solid #555;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  position: relative;
 }
 
-#click-alerts :first-child { top: 4rem; left: 4rem; }
-#click-alerts :nth-child(2) { top: 4rem; right: 4rem; }
-#click-alerts :nth-child(3) { bottom: 4rem; left: 4rem; }
-#click-alerts :nth-child(4) { bottom: 4rem; right: 4rem; }
-
-/* --- ICONOS SOCIALES --- */
-#socials-container {
-    position: absolute;
-    bottom: 15px;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+.ad-flash {
+  width: 150%;
+  margin-top: -30px;
+  z-index: 2;
 }
 
-#socials-container > a > img, #socials-container > img {
-    display: block;
-    width: auto;
-    height: auto;
-    min-width: 0;
+.ad-arrow {
+  width: 60px;
+  transform: rotate(90deg);
+  margin: 15px 0;
 }
 
-#share-with-friends-2 {
-    transform: rotate(180deg);
-    width: 40px !important;
+.car-container {
+  position: relative;
+  width: 110%;
 }
 
-/* --- COLUMNA IZQUIERDA (Anuncio) --- */
-#korvo-ad-flex-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    order: 0;
-    margin: 2rem 0 1rem;
-    width: 100%;
-    height: 40px;
-    background: hsla(0, 0%, 88.2%, .65);
-    border: 2px solid grey;
+.ad-car {
+  width: 100%;
+  display: block;
 }
 
-#car-flash-desktop {
-    position: relative;
-    display: none;
+.ad-sold {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  width: 130%;
+  z-index: 3;
 }
 
-.arrow {
-    display: block;
-    height: calc(100% - .5rem);
-    padding: .25rem;
+.ad-disclaimer {
+  font-size: 0.45rem;
+  color: black;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  margin-top: 10px;
 }
 
-#auction-listing-desktop {
-    position: relative;
-    padding: .25rem;
-    display: none;
+.col-center {
+  flex: 2.5;
+  display: flex;
+  justify-content: center;
+  position: relative;
 }
 
-/* --- COLUMNA DERECHA (Familia) --- */
-#web-design-expert-container {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 1rem auto;
-    color: #fff;
-    z-index: 15;
-    width: 50%;
+.purple-button {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  cursor: pointer;
+  background-color: #4a4eb8;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
 }
 
-#fam-headshot {
-    display: block;
-    width: 75%;
-    max-width: 225px;
-    border: 3px solid white;
+.purple-bg {
+  width: 100%;
+  display: block;
 }
 
-#web-design-credits {
-    font-weight: bolder;
-    font-size: 1rem;
-    text-align: center;
-    margin: 0;
-    font-family: 'Times New Roman', serif;
+.purple-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* --- BANNER 420 (Footer) --- */
-#pupa-coin-container {
-    position: relative;
-    z-index: 15;
-    margin: 40px auto;
+.corner {
+  position: absolute;
+  color: #ffff00;
+  font-weight: bold;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  line-height: 1.2;
 }
 
-#bad-gateway {
-    display: block;
-    width: 100%;
+.tl { top: 10%; left: 6%; }
+.tr { top: 10%; right: 6%; }
+.bl { bottom: 10%; left: 6%; }
+.br { bottom: 10%; right: 6%; }
+
+.center-text {
+  text-align: center;
+  width: 90%;
 }
 
-#alert-emoji {
-    width: auto;
-    max-height: 25px;
-    position: absolute;
-    top: -5px;
-    left: -5px;
+.center-text h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  margin: 0;
+  color: white;
+  font-weight: normal;
 }
 
-#accepting-pupa-coin-desktop {
-    width: auto;
-    position: absolute;
-    display: none;
+.center-text h2 {
+  font-size: clamp(1.2rem, 3vw, 2.5rem);
+  margin: 5px 0 0 0;
+  color: white;
+  font-weight: normal;
 }
 
-/* --- ENLACE PRIVADO --- */
-#private-link-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: right;
-    align-items: flex-start;
-    width: 100%;
-    margin: 1rem 0;
+.lesson-num {
+  color: #ffff00 !important;
+  transform: rotate(-3deg);
+  margin-bottom: 20px !important;
 }
 
-#private-link-object {
-    margin: 0;
-    width: auto;
-    padding-right: 2rem;
+.lesson-txt {
+  font-family: 'Comic Sans MS', cursive;
+  font-size: clamp(1rem, 2vw, 1.8rem) !important;
 }
 
-#private-link-text {
-    color: red;
-    letter-spacing: 1px;
-    font-size: 7pt;
-    font-weight: 700;
+.share-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: #ffff00;
+  font-family: monospace;
 }
 
-#private-link-lost-image {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 3px 3px;
-    background: #fff;
-    border: 1px solid grey;
-    border-radius: .15rem;
+.share-arrow {
+  width: 40px;
+  transform: rotate(180deg);
 }
 
-#lost-img-thumb { height: 10px; width: auto; }
-
-#private-link-url {
-    display: block;
-    margin-left: .5rem;
-    font-size: 7pt;
-    letter-spacing: 1px;
-    color: blue;
+.social-icon {
+  width: 30px;
 }
 
-#private-image-container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: flex-start;
-    width: 60%;
-    z-index: 50;
-    border: 3px solid #000;
-    cursor: pointer;
+.col-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
 }
 
-#private-pupa { width: 100%; }
-
-#image-closer {
-    position: absolute;
-    right: -15px;
-    top: -15px;
-    width: 30px;
-    height: 30px;
-    background: #fff;
-    border: 2px solid #000;
-    border-radius: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: black;
-    font-weight: bold;
+.family-box {
+  width: 180px;
+  text-align: center;
 }
 
-/* --- FOOTER COMPLIANCE --- */
-#compliance-container {
-    width: calc(100% - 2rem);
-    background: #292c33;
-    padding: 1.5rem;
-    margin-top: 3rem;
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-direction: column;
-    font-size: .85rem;
+.fam-img {
+  width: 100%;
+  border: 3px solid white;
+  display: block;
+  box-sizing: border-box;
 }
 
-#compliance-container > a {
-    color: #fff;
-    text-decoration: none;
-    font-family: sans-serif;
-    transition: color .3s ease;
-    margin: 1rem 0;
+.fam-credit {
+  font-weight: normal;
+  font-size: 0.75rem;
+  margin-top: 10px;
+  color: white;
+  text-transform: uppercase;
 }
 
-#compliance-container > a:hover { color: #d3d3d3; }
-
-/* =========================================
-   MEDIA QUERIES (DESKTOP)
-   ========================================= */
-@media screen and (min-width: 950px) {
-    #main-container { width: 90%; }
-    
-    /* Configurar Flexbox para 3 columnas en Desktop */
-    #content-inner-flex-container {
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-    }
-
-    #content-inner-flex-container > :first-child { order: 2; /* Botón Centro */ }
-    #content-inner-flex-container > :nth-child(2) { order: 1; /* Coche Izq */ }
-    #content-inner-flex-container > :nth-child(3) { order: 3; /* Familia Der */ }
-
-    #header-img { width: 60%; }
-    #bottom-caution-rule { display: none; }
-    
-    #button-flex-container { margin: 1rem 0 1rem 1rem; width: 650px; }
-    #button-img-desktop { display: initial; min-height: 100%; width: 100%; }
-    
-    /* Anuncio Coche Desktop */
-    #korvo-ad-flex-container {
-        flex-direction: column;
-        width: 180px;
-        height: auto;
-        padding: 10px;
-    }
-    #car-flash-desktop { display: initial; width: 140%; transform: scale(1.1); z-index: 1; margin-left: -20px; margin-top: -20px;}
-    #arrow-1 { transform: rotate(90deg); height: auto; margin: 0 auto; width: 50px;}
-    #auction-listing-desktop { display: initial; width: 100%; z-index: 2; transform: scale(1.2) translateY(-10px); }
-
-    /* Familia Desktop */
-    #web-design-expert-container { width: 26%; padding-left: 1rem; }
-    #fam-headshot { width: 100%; }
-    #web-design-credits { font-size: 1.25rem; }
-
-    /* Enlace Privado Desktop */
-    #private-link-container { position: absolute; top: 15px; left: 0; justify-content: normal; width: auto; }
-    #private-image-container { width: auto; }
-    #private-pupa { width: auto; height: 300px; }
-
-    /* Banner 420 Desktop */
-    #alert-emoji { max-height: 40px; top: -15px; left: -15px; }
-    #pupa-coin-container { width: 50%; max-width: 650px;}
-    #accepting-pupa-coin-desktop { display: initial; top: 50%; right: 0; transform: translate(100px, -50%); max-height: 130px; }
-
-    /* Compliance Footer Desktop */
-    #compliance-container { flex-direction: row; }
-    #compliance-container > a { margin: 0; }
+.banner-420-wrapper {
+  position: relative;
+  width: 70%;
+  max-width: 650px;
+  margin: 20px auto 80px auto;
+  background: white;
+  border: 1px solid #ccc;
 }
 
-@media screen and (min-width: 1100px) {
-    #lesson-prompt > h1 { font-size: 6em; }
-    #lesson-prompt > h2 { font-size: 3em; }
+.bad-gateway-img {
+  width: 100%;
+  display: block;
 }
 
-@media screen and (min-width: 1400px) {
-    #lesson-prompt > h1 { font-size: 8em; }
-    #lesson-prompt > h2 { font-size: 4em; }
-    #lesson-number { left: 30%; }
+.siren-icon {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 45px;
+  z-index: 10;
+}
+
+.pupa-coin-img {
+  position: absolute;
+  top: 50%;
+  right: -90px;
+  transform: translateY(-50%);
+  width: 200px;
+  z-index: 10;
 }

@@ -1,131 +1,150 @@
-import { useState } from 'react';
-import { getRandomLesson } from './api/api';
-import type { Lesson } from './api/api';
+import { useState, useEffect } from 'react';
+import { api } from './api/api';
 import './App.css';
 
 function App() {
-  const [lesson, setLesson] = useState<Lesson | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
   const [showPrivateImage, setShowPrivateImage] = useState<boolean>(false);
 
-  const fetchNewLesson = async () => {
-    setLoading(true);
-    const data = await getRandomLesson();
-    if (data) {
-      setLesson(data);
-    }
-    setLoading(false);
-  };
+  const [wisdom, setWisdom] = useState("");
+  const [lessonId, setLessonId] = useState("??");
+  
+  const [spinning, setSpinning] = useState(false);
+  const [speed, setSpeed] = useState(200); 
+  const [showShare, setShowShare] = useState(false);
 
-  const lessonText = lesson?.lesson || lesson?.text || "";
+  useEffect(() => {   
+    if (!spinning) return;
+
+    const stopTime = 1500 + Math.random() * 2000;
+    const startTime = Date.now();
+
+    const tick = async () => {
+      try {
+        const res = await api.get("");
+        const data = res.data;
+
+        setWisdom(data.wisdom || data.text || data.lesson || "...");
+        setLessonId(data.id?.toString() || data.number?.toString() || "??");
+
+      } catch (error) {
+        console.error("Error al cargar:", error);
+        setWisdom("The web server is temporary overloaded...");
+        setLessonId("Error");
+      }
+
+      const elapsed = Date.now() - startTime;
+
+      if (elapsed < stopTime) {
+        setTimeout(tick, speed);
+      } else {
+        setSpinning(false);
+        setSpeed(200);
+        
+        setShowShare(Math.random() > 0.7); 
+      }
+    };
+
+    tick();
+  }, [spinning, speed]);
+
+  const handleClick = () => {
+    if (!spinning) {
+      setSpinning(true);
+      setShowShare(false);
+    } else {
+      setSpeed((prev) => Math.max(40, prev - 40));
+    }
+  };
 
   return (
     <div id="app">
-      {/* Contenedor del fuego fijo abajo */}
-      <div id="fire-container"></div>
-
-      <div id="main">
-        {/* Imagen secreta (solo se muestra al hacer clic en el enlace roto) */}
-        {showPrivateImage && (
-          <div id="private-image-container" onClick={() => setShowPrivateImage(false)}>
-             {/* Usa la imagen de la familia real o un pupa si la tienes */}
-            <img id="private-pupa" src="/fam-photo.e34b51ca.png" alt="Private" />
-            <div id="image-closer">X</div>
-          </div>
-        )}
-
-        <div id="main-container">
-          
-          {/* ENLACE ROTO */}
-          <div id="private-link-container">
-            <div id="private-link-object">
-              <span id="private-link-text">Private Link:</span><br />
-              <div id="private-link-lost-image" onClick={() => setShowPrivateImage(true)} style={{cursor: 'pointer'}}>
-                <img id="lost-img-thumb" src="/broken-image-icon.92d4496e.png" alt="broken" />
-                <span id="private-link-url">photo_20201208_235917.jpeg</span>
-              </div>
-            </div>
-          </div>
-
-          {/* CABECERA */}
-          <header id="solar-opposites-header">
-            <img id="header-img" src="/header-image.4a423608.png" alt="Lessonalyzer" />
-          </header>
-          
-          <img className="caution-rule" src="/caution-tape.png" alt="Caution tape" style={{ width: '100%', height: '10px' }} />
-
-          <div id="content-flex-container">
-            <div id="content-inner-flex-container">
-              
-              {/* CENTRO: EL BOTÓN MORADO */}
-              <div id="button-flex-container" onClick={fetchNewLesson}>
-                <img id="button-img-desktop" src="/button-desktop.6ff93e26.png" alt="Button Background" />
-                
-                <div id="click-alerts">
-                  <h3 className="corner top-left">click here<br/>first</h3>
-                  <h3 className="corner top-right">click here<br/>first</h3>
-                  <h3 className="corner bottom-left">click here<br/>first</h3>
-                  <h3 className="corner bottom-right">click here<br/>first</h3>
-                </div>
-
-                <div id="lesson-prompt">
-                  {loading ? (
-                    <h1>Loading...</h1>
-                  ) : lesson ? (
-                    <>
-                      <h1 id="lesson-number">Lesson #{lesson?.id || '?'}</h1>
-                      <h2 id="lesson-text">{lessonText}</h2>
-                      <div id="socials-container">
-                        <span style={{ color: '#ff0', marginRight: '10px', fontFamily: 'monospace' }}>share with your human friends</span>
-                        <img id="share-with-friends-2" src="/share-with-friends.161d506d.png" alt="arrow" />
-                        <a href="#"><img src="/fb-logo.96f2b976.png" alt="Facebook" style={{ width: '30px', margin: '0 5px' }} /></a>
-                        <a href="#"><img src="/twitter-logo.ebe3c4fc.png" alt="Twitter" style={{ width: '30px', margin: '0 5px' }} /></a>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <h1>Click Here</h1>
-                      <h2>To learn your lesson</h2>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* IZQUIERDA: ANUNCIO DEL COCHE */}
-              <div id="korvo-ad-flex-container">
-                <img id="car-flash-desktop" src="/korvo-ad-car-flash-desktop.68ee3696.png" alt="Buy Korvo's Car!" />
-                <img id="arrow-1" className="arrow" src="/rainbow-arrow.01646803.gif" alt="Arrow" />
-                <img id="auction-listing-desktop" src="/car-sold-desktop.77eb8a85.png" alt="Car Sold" />
-              </div>
-
-              {/* DERECHA: FOTO FAMILIA */}
-              <div id="web-design-expert-container">
-                <img id="fam-headshot" src="/fam-photo.e34b51ca.png" alt="The Solar Opposites" />
-                <p id="web-design-credits">* THIS SITE DESIGNED BY THE<br/>SOLAR OPPOSITES</p>
-              </div>
-
-            </div>
-          </div>
-
-          <img id="bottom-caution-rule" className="caution-rule" src="/caution-tape.png" alt="Caution tape" style={{ width: '100%', height: '10px' }} />
-
-          {/* BANNER 420 BAD GATEWAY */}
-          <div id="pupa-coin-container">
-             <img id="alert-emoji" src="/emoji.22bec09e.png" alt="Alert" />
-             <img id="bad-gateway" src="/bad-gateway.f924a563.png" alt="420 Bad Gateway" />
-             <img id="accepting-pupa-coin-desktop" src="/pupa-coin-desktop.c108aeaf.gif" alt="Pupa Coin" />
-          </div>
-
-          {/* FOOTER LINKS */}
-          <div id="compliance-container">
-             <a href="#">Terms of Service</a>
-             <a href="#">Privacy Policy</a>
-             <a href="#">Your California Privacy Rights</a>
-             <a href="#">About Ads</a>
-          </div>
-
+      <div className="private-link">
+        <span className="red-text">Private Link:</span><br/>
+        <div className="link-clicker" onClick={() => setShowPrivateImage(true)}>
+          <img src="/broken-image-icon.92d4496e.png" alt="broken" />
+          <span className="blue-link">photo_20201208_235917.jpeg</span>
         </div>
       </div>
+
+      {showPrivateImage && (
+        <div className="secret-image-overlay" onClick={() => setShowPrivateImage(false)}>
+          <img src="pupa.jpeg" alt="Secret Pupa" style={{width: '300px', backgroundColor: 'white'}} />
+          <div className="close-btn">X</div>
+        </div>
+      )}
+
+      {/* HEADER */}
+      <header className="header">
+        <img src="/header-image.4a423608.png" alt="Lessonalyzer" className="header-img" />
+      </header>
+      
+      <div className="caution-tape"></div>
+
+      <main className="main-layout">
+        
+        <aside className="col-left">
+          <div className="korvo-ad-box">
+            <img src="/korvo-ad-car-flash-desktop.68ee3696.png" className="ad-flash" alt="Buy Korvo's Car!" />
+            <img src="/rainbow-arrow.01646803.gif" className="ad-arrow" alt="Arrow" />
+            
+            <div className="car-container" style={{ position: 'relative', width: '100%', marginTop: '10px' }}>
+              <img src="/car-sold-desktop.77eb8a85.png" className="ad-car" style={{ width: '100%' }} alt="Sold Car" />
+            </div>
+          </div>
+        </aside>
+
+        <section className="col-center">
+          <div className="purple-button" onClick={handleClick}>
+            <img src="/button-desktop.6ff93e26.png" className="purple-bg" alt="Button Background" />
+            
+            <div className="purple-content">
+              {!wisdom && !spinning ? (
+                <>
+                  <span className="corner tl">click here<br/>first</span>
+                  <span className="corner tr">click here<br/>first</span>
+                  <span className="corner bl">click here<br/>first</span>
+                  <span className="corner br">click here<br/>first</span>
+
+                  <div className="center-text">
+                    <h1>Click Here</h1>
+                    <h2>To learn your lesson</h2>
+                  </div>
+                </>
+              ) : (
+                <div className="lesson-display">
+                  <h2 style={{ color: '#ffff00', marginBottom: '20px' }}>Lesson #{lessonId}</h2>
+                  <p style={{ color: '#ffffff', fontSize: '1.4rem' }}>{wisdom}</p>
+                  
+                  {!spinning && showShare && (
+                    <div className="share-box" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '30px' }}>
+                      <span style={{ color: '#ffff00', fontFamily: 'monospace' }}>share with your human friends</span>
+                      <img src="/share-with-friends.161d506d.png" style={{ height: '30px' }} alt="arrow" />
+                      <img src="/fb-logo.96f2b976.png" style={{ height: '35px', cursor: 'pointer' }} alt="Facebook" />
+                      <img src="/twitter-logo.ebe3c4fc.png" style={{ height: '35px', cursor: 'pointer' }} alt="Twitter" />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <aside className="col-right">
+          <div className="family-box">
+            <img src="/fam-photo.e34b51ca.png" className="fam-img" alt="Family" />
+            <p className="fam-credit">* THIS SITE DESIGNED BY THE<br/>SOLAR OPPOSITES</p>
+          </div>
+        </aside>
+
+      </main>
+
+      <div className="banner-420-wrapper">
+        <img src="/emoji.22bec09e.png" className="siren-icon" alt="Siren" />
+        <img src="/bad-gateway.f924a563.png" className="bad-gateway-img" alt="420 Bad Gateway" />
+        <img src="/pupa-coin-desktop.c108aeaf.gif" className="pupa-coin-img" alt="Pupa Coin" />
+      </div>
+
+      <div id="fire-container"></div>
     </div>
   );
 }
